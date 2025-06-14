@@ -2,6 +2,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root{
+  --main-color:#6bde3b;
+  --bg-color:white;
+  --text-color: #000;
+  --text-color-secondary: #4a5565;
+  --border : #e5e7eb;
+}
+/* dark root */
+:root.dark{
+  --main-color: #6bde3b;
+  --bg-color:#1c292f;
+  --text-color: #fff;
+  --text-color-secondary: #ddd;
+  --border: #374151;
+}
+
+::selection{
+  background-color: var(--main-color);
+  color: var(--text-color);
+}
+
 ::-webkit-scrollbar{
   width: 0px;
 }
@@ -10,10 +31,6 @@ nextjs-portal {
   display: none;
 }
 
-body{
-  overflow-x: hidden;
-  font-family: "America", sans-serif;
-}
 
 @font-face {
   font-family: "America";
@@ -21,13 +38,23 @@ body{
 }
 
 @font-face {
+  font-family: "mono";
+  src: url("../assets/fonts/DroidSans.ttf");
+}
+
+@font-face {
   font-family: "America Bold";
   src: url("../assets/fonts/GT-America-Standard-Medium.woff2");
+}
+
+body{
+  overflow-x: hidden;
+  font-family: "America", sans-serif;
 }
 
 .bold {
   font-family: "America Bold", sans-serif;
 }
 .mono{
-  font-family: "Cousine", monospace;
+  font-family:  'Cousine',monospace,'mono';
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/context/ThemeContext";
 import { NotesProvider } from "@/context/NotesContext";
 import { PasswordProvider } from "@/context/PasswordContext";
+import { SettingsProvider } from "@/context/SettingsContext";
 
 export const metadata: Metadata = {
   title: "Blank Page",
@@ -16,15 +16,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <ThemeProvider>
+      <SettingsProvider>
         <PasswordProvider>
           <NotesProvider>
-            <body className="dark:bg-slate-800 dark:text-white ">
+            <body className="text-[var(--text-color)] bg-[var(--bg-color)] ">
               {children}
             </body>
           </NotesProvider>
         </PasswordProvider>
-      </ThemeProvider>
+      </SettingsProvider>
     </html>
   );
 }

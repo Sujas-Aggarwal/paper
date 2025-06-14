@@ -1,18 +1,27 @@
 "use client";
 import { useNotes } from "@/context/NotesContext";
 import { usePassword, PasswordStateEnum } from "@/context/PasswordContext";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 
 function PasswordPopup() {
   const { state, setState } = usePassword();
-  const { setPassword, initializeNotes } = useNotes();
+  const { password, setPassword, initializeNotes, checkPassword } = useNotes();
   const passInput = useRef<HTMLInputElement>(null);
+  const [erorr, setErorr] = useState(""); // the error in erorr is intentional baby
 
   function setPassHandler() {
-    console.log("Setting Password");
     if (passInput.current) {
-      console.log("Password Input Found", passInput.current.value);
       const password = passInput.current.value;
+      // check the password first
+      if (state !== PasswordStateEnum.UNINITIALIZED) {
+        if (!checkPassword(password)) {
+          setErorr("Wrong Password! Shoo.. Go Away Fraud!");
+          passInput.current.value = "";
+          passInput.current.focus();
+          return;
+        }
+        return;
+      }
       setPassword(password);
       if (state === PasswordStateEnum.UNINITIALIZED) {
         initializeNotes(password);
@@ -20,19 +29,23 @@ function PasswordPopup() {
       setState();
     }
   }
-  if (state === PasswordStateEnum.SET) return null;
+  if (state === PasswordStateEnum.SET || password) return null;
   return (
     <div
       style={{ backdropFilter: "blur(3px)" }}
       className="fixed flex justify-center items-center bg-black/10 top-0 left-0 w-screen h-screen z-1000 transition-all duration-300"
     >
       <div className="flex flex-col justify-center items-center h-full">
-        <div className="bg-white p-6 rounded-xl  max-w-md w-full ">
+        <div className="bg-[var(--bg-color)] border border-[var(--border)] p-6 rounded-xl  max-w-md w-full ">
+          {erorr && (
+            <p className="text-xs text-red-400 pb-2 text-center">{erorr}</p>
+          )}
           <p className="text-lg font-bold mb-4">
             {state === PasswordStateEnum.UNSET
               ? "Enter Password to Access Your Notes"
               : "Setup a Password to Safeguard your Notes"}
           </p>
+
           <input
             ref={passInput}
             type="password"
@@ -43,17 +56,18 @@ function PasswordPopup() {
             }}
             autoFocus
             placeholder="Enter your password"
-            className="w-full normal-bold p-2 px-3 border focus:outline-none border-gray-300 rounded-xl mb-4"
+            className="w-full text-[var(--text-color)] normal-bold p-2 px-3 border focus:outline-none border-[var(--border)] rounded-lg mb-4"
           />
+
           <button
             onClick={() => {
               setPassHandler();
             }}
-            className="w-full bg-[#ffca0b] rounded-xl cursor-pointer text-white p-2 hover:bg-[#ffbb1b] transition-colors"
+            className="w-full bold border border-[var(--main-color)]   bg-[var(--main-color)] rounded-lg cursor-pointer text-black p-2  transition-colors"
           >
             {state == PasswordStateEnum.UNINITIALIZED
               ? "Set Password"
-              : "Unlock Notes"}
+              : "Access Pages"}
           </button>
         </div>
       </div>

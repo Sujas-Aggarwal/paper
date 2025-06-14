@@ -19,61 +19,67 @@ interface NotesContextType {
   deletePage: (id: string) => void;
   updateTitle: (id: string, newTitle: string) => void;
 
-  password: string; // Optional, for future use
-  setPassword: (password: string) => void; // Optional, for future use
+  password: string;
+  setPassword: (password: string) => void;
+  checkPassword: (input: string) => boolean;
 
-  initializeNotes: (pass: string) => void; // Optional, for future use
+  initializeNotes: (pass: string) => void;
 }
 
 const NotesContext = createContext<NotesContextType>({} as NotesContextType);
-const PREFIX_KEY = process.env.NEXT_PUBLIC_KEY || "default_key";
 
 export const INDEX_KEY = "suju_note_pages";
+const PREFIX_KEY = process.env.NEXT_PUBLIC_KEY || "default_key";
 const CURRENT_ID_KEY = "current_suju_note_id";
 const PREFIX = "suju_note_";
+const KNOWN_HEADER = "__SUJU__::";
 
 export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
   const [notes, setNotes] = useState<NoteMeta[]>([]);
   const [currentPageId, setCurrentPageId] = useState<string | null>(null);
   const [pageText, setPageText] = useState<string>("");
-  const [password, setPassword] = useState<string>(""); // Optional, for future use
+  const [password, setPassword] = useState<string>("");
 
   const encrypt = (text: string): string => {
     const fullKey = PREFIX_KEY + password;
-    return CryptoJS.AES.encrypt(text, fullKey).toString();
+    const payload = KNOWN_HEADER + text;
+    return CryptoJS.AES.encrypt(payload, fullKey).toString();
   };
 
-  const decrypt = (cipherText: string): string => {
+  const decrypt = (cipherText: string): string | null => {
     try {
       const fullKey = PREFIX_KEY + password;
       const bytes = CryptoJS.AES.decrypt(cipherText, fullKey);
-      const originalText = bytes.toString(CryptoJS.enc.Utf8);
-      return originalText || "";
+      const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+      if (!decrypted.startsWith(KNOWN_HEADER)) return null;
+      return decrypted.slice(KNOWN_HEADER.length);
     } catch (err) {
-      console.error("Decryption error:", err);
-      return "";
+      console.error("Decryption failed:", err);
+      return null;
     }
   };
 
-  // Load notes index and current note ID
-  useEffect(() => {
-    const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
-    const storedCurrentId = localStorage.getItem(CURRENT_ID_KEY);
-    setNotes(storedNotes);
-    if (
-      storedCurrentId &&
-      storedNotes.some((n: NoteMeta) => n.id === storedCurrentId)
-    ) {
-      setCurrentPageId(storedCurrentId);
-    } else if (storedNotes.length > 0) {
-      setCurrentPageId(storedNotes[0].id);
-    }
-  }, [password]);
+  const checkPassword = (input: string): boolean => {
+    if (!currentPageId || !input) return false;
+    const encrypted = localStorage.getItem(`${PREFIX}${currentPageId}`);
+    if (!encrypted) return false;
 
-  function initializeNotes(pass: string) {
-    console.log("Initializing Notes");
+    const fullKey = PREFIX_KEY + input;
+    try {
+      const bytes = CryptoJS.AES.decrypt(encrypted, fullKey);
+      const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+      if (!decrypted.startsWith(KNOWN_HEADER)) return false;
+      // success, set state
+      setPassword(input);
+      setPageText(decrypted.slice(KNOWN_HEADER.length));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const initializeNotes = (pass: string) => {
     if (!pass) return;
-    console.log(`pass is set to ${pass}, initializing notes...`);
     const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
     if (storedNotes.length === 0) {
       const initialId = nanoid();
@@ -85,28 +91,37 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     } else {
       setNotes(storedNotes);
     }
-  }
+  };
 
-  // Save currentPageId when it changes
+  useEffect(() => {
+    const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
+    const storedCurrentId = localStorage.getItem(CURRENT_ID_KEY);
+    setNotes(storedNotes);
+    if (storedCurrentId && storedNotes.some((n: NoteMeta) => n.id === storedCurrentId)) {
+      setCurrentPageId(storedCurrentId);
+    } else if (storedNotes.length > 0) {
+      setCurrentPageId(storedNotes[0].id);
+    }
+  }, [password]);
+
   useEffect(() => {
     if (currentPageId) {
       localStorage.setItem(CURRENT_ID_KEY, currentPageId);
     }
   }, [currentPageId]);
 
-  // Load text for current note
   useEffect(() => {
     if (!currentPageId || !password) return;
     const encrypted = localStorage.getItem(`${PREFIX}${currentPageId}`);
-    setPageText(encrypted ? decrypt(encrypted) : "");
+    const decrypted = decrypt(encrypted || "");
+    if (decrypted !== null) {
+      setPageText(decrypted);
+    }
   }, [currentPageId, password]);
 
-  // Save current note text
   useEffect(() => {
     if (!currentPageId || !password) return;
-    if (currentPageId) {
-      localStorage.setItem(`${PREFIX}${currentPageId}`, encrypt(pageText));
-    }
+    localStorage.setItem(`${PREFIX}${currentPageId}`, encrypt(pageText));
   }, [pageText, currentPageId]);
 
   const createNewPage = (title = "Untitled") => {
@@ -121,8 +136,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const deletePage = (id: string) => {
-    if (!password) return;
-    if (id === null || id === undefined || id === "") return;
+    if (!password || !id) return;
     localStorage.removeItem(`${PREFIX}${id}`);
     const updatedNotes = notes.filter((n) => n.id !== id);
     setNotes(updatedNotes);
@@ -155,6 +169,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
         password,
         setPassword,
         initializeNotes,
+        checkPassword,
       }}
     >
       {children}

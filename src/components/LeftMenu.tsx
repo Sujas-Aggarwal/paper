@@ -1,7 +1,7 @@
 import React from "react";
-function Sidebar() {
+function LeftMenu() {
   return (
-    <div className="fixed top-5 left-6">
+    <div className="fixed top-6 left-6">
       <div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -24,4 +24,4 @@ function Sidebar() {
   );
 }
 
-export default Sidebar;
+export default LeftMenu;
