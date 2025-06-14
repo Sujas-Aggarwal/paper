@@ -12,19 +12,25 @@ function RightMenu() {
     : 0;
   const charCount = pageText ? pageText.length : 0;
   return (
-    <div className="fixed top-6 select-none right-6 flex gap-6 text-[var(--text-color-secondary)] dark:text-gray-400 text-sm justify-center items-center">
+    <div className="fixed top-4 select-none right-4 flex gap-2 text-[var(--text-color-secondary)]  text-sm justify-center items-center">
       <WordCount wordCount={wordCount} charCount={charCount} />
       <CopyButton pageText={pageText} />
-      <a href="https://github.com/Sujas-Aggarwal" target="_blank">
+      <a
+        className="button p-2 "
+        href="https://github.com/Sujas-Aggarwal"
+        target="_blank"
+      >
         <img
           {...githubLogo}
           alt="Github"
-          className="w-[22px] invert-25 dark:invert-75 hover:invert-0 dark:hover:invert-100 transition-all duration-300 cursor-pointer"
+          className="w-[22px] invert-25 dark:invert-75  transition-all duration-300 cursor-pointer"
         />
       </a>
-      <div className="relative">
+      <div
+        onClick={() => setMenuOpen(!menuOpen)}
+        className="relative button p-2 px-3"
+      >
         <svg
-          onClick={() => setMenuOpen(!menuOpen)}
           width="16"
           height="4"
           viewBox="0 0 16 4"
@@ -51,7 +57,10 @@ interface WordCountProps {
 function WordCount({ wordCount, charCount }: WordCountProps) {
   const [countDisplay, setCountDisplay] = useState(false);
   return (
-    <div onClick={() => setCountDisplay(!countDisplay)}>
+    <div
+      className="button p-2 px-4"
+      onClick={() => setCountDisplay(!countDisplay)}
+    >
       {countDisplay ? wordCount + " words" : charCount + " characters"}
     </div>
   );
@@ -68,7 +77,7 @@ function CopyButton({ pageText }: { pageText: string }) {
   return (
     <div
       onClick={handleCopy}
-      className="cursor-pointer hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
+      className="cursor-pointer button p-2  transition-colors"
     >
       {copied ? (
         <svg
@@ -134,8 +143,8 @@ function HoverMenu() {
     },
   ];
   return (
-    <div className="absolute text-[14px] top-9 right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
-      <p className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-gray-100 dark:hover:bg-gray-700 ">
+    <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
+      <p className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)] ">
         What is Paper?
       </p>
       <ul className="list-none m-0 px-2 py-2 flex flex-col gap-[2px]">
@@ -143,7 +152,7 @@ function HoverMenu() {
           <li
             key={index}
             onClick={option.action}
-            className="cursor-pointer flex justify-between items-center px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 py-[6px]"
+            className="button flex justify-between items-center px-3  py-[6px]"
           >
             <p>{option.label}</p>
             <p className="text-[var(--text-color-secondary)] text-[12px]">

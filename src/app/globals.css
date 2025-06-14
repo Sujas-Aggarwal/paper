@@ -5,6 +5,7 @@
 :root{
   --main-color:#6bde3b;
   --bg-color:white;
+  --bg-color-secondary: #f7fafc;
   --text-color: #000;
   --text-color-secondary: #4a5565;
   --border : #e5e7eb;
@@ -13,8 +14,9 @@
 :root.dark{
   --main-color: #6bde3b;
   --bg-color:#1c292f;
+  --bg-color-secondary: #24343b;
   --text-color: #fff;
-  --text-color-secondary: #ddd;
+  --text-color-secondary: #b3b3b3;
   --border: #374151;
 }
 
@@ -57,4 +59,8 @@ body{
 }
 .mono{
   font-family:  'Cousine',monospace,'mono';
+}
+
+.button{
+  @apply rounded-md hover:bg-[var(--bg-color-secondary)] cursor-pointer transition-colors duration-200;
 }

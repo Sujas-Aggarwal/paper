@@ -1,7 +1,7 @@
 import React from "react";
 function LeftMenu() {
   return (
-    <div className="fixed top-6 left-6">
+    <div className="fixed top-4 left-4">
       <div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
