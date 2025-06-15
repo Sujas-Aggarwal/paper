@@ -144,7 +144,7 @@ function HoverMenu() {
     },
   ];
   return (
-    <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
+    <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-2 md:right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
       <Link href={"/info"} className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)] ">
         What is Paper?
       </Link>

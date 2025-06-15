@@ -4,8 +4,9 @@ import { NotesProvider } from "@/context/NotesContext";
 import { PasswordProvider } from "@/context/PasswordContext";
 import { SettingsProvider } from "@/context/SettingsContext";
 export const metadata: Metadata = {
-  title: "Blank Page",
-  description: "A Simple Blank Page",
+  title: "Paper - Note Keeping App",
+  description:
+    "A Free Privacy First Note keeping app which stores all data locally with encryption.",
 };
 
 export default function RootLayout({
@@ -15,6 +16,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="apple-mobile-web-app-title" content="Paper" />
+      </head>
       <SettingsProvider>
         <PasswordProvider>
           <NotesProvider>

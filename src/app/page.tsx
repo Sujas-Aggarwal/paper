@@ -1,8 +1,6 @@
 import InputBox from "@/components/InputBox";
 import PasswordPopup from "@/components/PasswordPopup";
 import React from "react";
-import LeftMenu from "@/components/LeftMenu";
-import RightMenu from "@/components/RightMenu";
 import Navbar from "@/components/Navbar";
 
 function Home() {

@@ -31,7 +31,7 @@ function LeftMenu() {
           <path d="M6 5v14"></path>
           <rect width="12" height="18" x="10" y="3" rx="2"></rect>
         </svg>
-        <p className="text-sm md:text-md line-clamp-2  md:w-[30ch] w-[8ch] text-ellipsis">{notes.find((note) => note.id === currentPageId)?.title}</p>
+        <p className="text-sm md:text-md line-clamp-2  md:w-auto w-[8ch] text-ellipsis">{notes.find((note) => note.id === currentPageId)?.title}</p>
       </div>
       {isMenuOpen && <HoverMenu closeMenu={closeMenu} />}
     </div>
@@ -42,7 +42,7 @@ function HoverMenu({ closeMenu }: { closeMenu: () => void }) {
   const { notes, createNewPage, setCurrentPageId } = useNotes();
 
   return (
-    <div className="absolute text-[14px] top-14 md:top-10 bg-[var(--bg-color)] left-0 transition-all duration-300 text-[var(--text-color)] w-[225px]   rounded-lg border border-[var(--border)] z-50">
+    <div className="absolute text-[14px] top-12 md:top-10 bg-[var(--bg-color)] left-3 md:left-0 transition-all duration-300 text-[var(--text-color)] w-[225px]   rounded-lg border border-[var(--border)] z-50">
       <p
         onClick={() => {
           createNewPage();

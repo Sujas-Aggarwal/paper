@@ -1,0 +1,23 @@
+{
+  "name": "Paper - Note Keeping App",
+  "short_name": "Paper",
+  "description": "A Free Privacy First Note keeping app which stores all data locally with encryption.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c292f",
+  "theme_color": "#6bde3b",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
