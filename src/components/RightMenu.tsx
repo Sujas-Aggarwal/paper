@@ -1,6 +1,6 @@
 "use client";
 import { useNotes } from "@/context/NotesContext";
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import githubLogo from "@/assets/github.svg";
 import { useSettings } from "@/context/SettingsContext";
 import Link from "next/link";
@@ -8,12 +8,46 @@ import Link from "next/link";
 function RightMenu() {
   const { pageText } = useNotes();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleEscapeKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleResize() {
+      setMenuOpen(false);
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscapeKey);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscapeKey);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   const wordCount = pageText
     ? pageText.split(/\s+/).filter((word) => word.length > 0).length
     : 0;
   const charCount = pageText ? pageText.length : 0;
+
   return (
-    <div className="print:hidden  select-none flex gap-0 md:gap-2 text-[var(--text-color-secondary)]  text-xs md:text-sm justify-center items-center">
+    <div
+      className="print:hidden select-none flex gap-0 md:gap-2 text-[var(--text-color-secondary)] text-xs md:text-sm justify-center items-center"
+      ref={menuRef}
+    >
       <WordCount wordCount={wordCount} charCount={charCount} />
       <CopyButton pageText={pageText} />
       <a
@@ -24,7 +58,7 @@ function RightMenu() {
         <img
           {...githubLogo}
           alt="Github"
-          className="!w-[22px] !h-[22px] invert-25 dark:invert-75  transition-all duration-300 cursor-pointer"
+          className="!w-[22px] !h-[22px] invert-25 dark:invert-75 transition-all duration-300 cursor-pointer"
         />
       </a>
       <div
@@ -72,13 +106,13 @@ function CopyButton({ pageText }: { pageText: string }) {
   function handleCopy() {
     navigator.clipboard.writeText(pageText).then(() => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
+      setTimeout(() => setCopied(false), 2000);
     });
   }
   return (
     <div
       onClick={handleCopy}
-      className="cursor-pointer button p-2  transition-colors"
+      className="cursor-pointer button p-2 transition-colors"
     >
       {copied ? (
         <svg
@@ -144,8 +178,11 @@ function HoverMenu() {
     },
   ];
   return (
-    <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-2 md:right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
-      <Link href={"/info"} className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)] ">
+    <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-2 md:right-[-5px] overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px] rounded-lg border border-[var(--border)] z-50">
+      <Link
+        href={"/info"}
+        className="flex gap-1 items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)]"
+      >
         What is Paper?
       </Link>
       <ul className="list-none m-0 px-2 py-2 flex flex-col gap-[2px]">
@@ -153,7 +190,7 @@ function HoverMenu() {
           <li
             key={index}
             onClick={option.action}
-            className="button flex justify-between items-center px-3  py-[6px]"
+            className="button flex justify-between items-center px-3 py-[6px]"
           >
             <p>{option.label}</p>
             <p className="text-[var(--text-color-secondary)] text-[12px]">
