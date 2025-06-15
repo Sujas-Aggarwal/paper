@@ -48,41 +48,105 @@ function page() {
           What is Paper?
         </h1>
         <p className="text-md/relaxed">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione nobis
-          obcaecati voluptatibus optio dolores vel, perspiciatis aspernatur
-          quibusdam unde saepe quisquam iste cumque. Quod repudiandae sunt
-          reprehenderit molestias blanditiis! Quae? Minima deserunt iure
-          aspernatur illo sapiente itaque harum, tempore repellendus sequi ipsum
-          alias esse repudiandae facere ipsa numquam dolores error aliquid.
-          Facilis officia quaerat fuga autem voluptatibus nulla saepe quis. Quis
-          itaque voluptatibus placeat laborum omnis veniam provident porro
-          exercitationem reiciendis deserunt nesciunt eligendi molestias, rerum
-          inventore quibusdam iure minima, corrupti numquam atque, repellat
-          aspernatur aliquid excepturi! Voluptatem, quaerat ratione. Beatae
-          cumque repudiandae repellendus cum a esse dolor voluptates at enim
-          praesentium sapiente blanditiis aperiam nisi et, aspernatur aliquid
-          dolorum aut laboriosam voluptatibus ex harum iure. Libero nostrum
-          saepe cupiditate! Expedita ipsam placeat eum sequi sapiente a sint
-          neque? Consequatur maxime eius nihil minus corrupti hic cumque,
-          expedita eaque quod porro accusamus possimus molestias error nesciunt
-          odio architecto nemo alias. Omnis vel voluptatum perspiciatis sapiente
-          quae reiciendis dolores dignissimos debitis. Dignissimos doloribus
-          placeat dolorum sunt excepturi adipisci, perspiciatis non iusto ipsa
-          unde nihil incidunt facilis debitis eos rerum ratione sapiente!
-          Doloribus adipisci nemo laudantium similique consequuntur at nam totam
-          neque deleniti necessitatibus! Iste, provident quod veritatis iure
-          vero consectetur aliquam ad facilis eum nam, saepe accusantium unde
-          aperiam neque. Ut? Quam alias delectus cum modi laboriosam nam placeat
-          magnam enim, distinctio nostrum. Eius praesentium asperiores est
-          soluta nam impedit amet illo voluptatem placeat, enim voluptate quia
-          deserunt, delectus earum tenetur. Asperiores, quos! Tenetur recusandae
-          repellat accusamus! Unde, accusantium quisquam? Fugit quidem vitae
-          optio. Debitis ducimus et maiores vero dolorum aliquid, sed reiciendis
-          facilis maxime saepe minima perferendis atque placeat. Fugit! Sed
-          recusandae, animi repellat dolorem fugit odit magni iste ipsa et,
-          voluptatem at veniam consectetur vitae molestiae numquam sunt adipisci
-          autem suscipit doloremque pariatur eos, fuga esse? Facilis, harum.
-          Odio!
+          Paper is a{" "}
+          <span className="text-[var(--main-color)] font-bold">
+            privacy-first
+          </span>{" "}
+          online text editor and note keeping app which provides intuitive
+          distraction free UI to keep your thoughts organized and be as
+          productive with your writing as possible. <br />
+        </p>
+        <p className="text-[var(--main-color)] font-bold text-md/relaxed">
+          All data is processed and preserved locally with no data being shared
+          with any server or any third party services which ensures complete
+          privacy and full offline access to your data. <br />
+          Each word you write is encrypted properly with care with advanced
+          encryption standard techniques to ensure no one other than you can
+          access what you write.
+        </p>
+        <p className="text-md/relaxed">
+          Paper is inspired by the Sleek minimalistic look and feel of{" "}
+          <a
+            className="text-[var(--main-color)] font-bold"
+            href="https://blank.page"
+            target="_blank"
+          >
+            @blank.page
+          </a>
+          . Which offers an great and neat working space to organize
+          your thoughts or quickly take note of something including but not
+          limited to ideas, meeting notes etc.
+        </p>
+        <p className="text-md/relaxed">
+          <span className="text-[var(--main-color)] font-bold">
+            If such note keeping apps already exists, why make it from scratch
+            again?
+          </span>{" "}
+          <br />
+          Well, for multiple reasons: <br />
+          - The data is stored on server in most of such platforms which I don't
+          like very much <br />
+          - Generally require paid membership for even basic functionalities
+          like multiple page support etc. <br />
+          - No Password Protection for my notes, anyone with access to my device can read them. <br />
+        </p>
+        <p className="text-md/relaxed">
+          Don't get me wrong, I personally love{" "}
+          <a
+            className="text-[var(--main-color)] font-bold"
+            href="https://blank.page"
+            target="_blank"
+          >
+            @blank.page
+          </a>{" "}
+          and other such apps which makes my life a lot easier and even have
+          tried the premium for some of them. But due to the issues mentioned above and
+          lack of open source intent, I wanted to create a version which is more
+          personalized.
+        </p>
+        <p className="text-md/relaxed">
+          Just think of it as what{" "}
+          <a
+            className="text-[var(--main-color)] font-bold"
+            href="https://obsidian.md/"
+            target="_blank"
+          >
+            @obsidian
+          </a>{" "}
+          is to{" "}
+          <a
+            className="text-[var(--main-color)] font-bold"
+            href="https://notion.com"
+            target="_blank"
+          >
+            @notion
+          </a>
+          .
+        </p>
+        <p className="text-md/relaxed">
+          <span className="text-[var(--main-color)] font-bold">
+            What it can't do?
+          </span>{" "}
+          <br />
+          In order to ensure complete protection of your data and offline usage,
+          you need to compromise on sync features which prevents us from syncing
+          your notes across your devices. <br />
+          Also, It does not support rich text aka markdown yet. <br />
+          In return, you get blazing fast read and write, offline data access,
+          and advanced security.
+        </p>
+        <p className="text-md/relaxed">
+          If you have any feature request, feel free to send me a mail at with
+          subject "Feature Request: Paper" - <br />
+          <a
+            className="text-[var(--main-color)] font-bold"
+            href="mailto:&#115;&#117;&#106;&#97;&#115;&#107;&#104;&#97;&#100;&#114;&#105;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"
+          >
+            sujaskhadria[at]gmail[dot]com
+          </a>
+        </p>
+        <p className="text-md/relaxed text-black dark:text-[var(--main-color)] font-bold text-center dark:bg-black/10 bg-[var(--main-color)]   p-8">
+          © Sujas Khadria, 2025. Built for the future.
         </p>
       </div>
     </div>
