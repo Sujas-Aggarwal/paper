@@ -13,18 +13,18 @@ function RightMenu() {
     : 0;
   const charCount = pageText ? pageText.length : 0;
   return (
-    <div className="print:hidden  select-none flex gap-2 text-[var(--text-color-secondary)]  text-sm justify-center items-center">
+    <div className="print:hidden  select-none flex gap-0 md:gap-2 text-[var(--text-color-secondary)]  text-xs md:text-sm justify-center items-center">
       <WordCount wordCount={wordCount} charCount={charCount} />
       <CopyButton pageText={pageText} />
       <a
-        className="button p-2 "
+        className="button p-2"
         href="https://github.com/Sujas-Aggarwal"
         target="_blank"
       >
         <img
           {...githubLogo}
           alt="Github"
-          className="w-[22px] invert-25 dark:invert-75  transition-all duration-300 cursor-pointer"
+          className="!w-[22px] !h-[22px] invert-25 dark:invert-75  transition-all duration-300 cursor-pointer"
         />
       </a>
       <div
@@ -59,7 +59,7 @@ function WordCount({ wordCount, charCount }: WordCountProps) {
   const [countDisplay, setCountDisplay] = useState(false);
   return (
     <div
-      className="button p-2 px-4"
+      className="button p-2 px-4 w-[10ch] md:w-auto"
       onClick={() => setCountDisplay(!countDisplay)}
     >
       {countDisplay ? wordCount + " words" : charCount + " characters"}

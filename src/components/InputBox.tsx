@@ -15,7 +15,7 @@ function InputBox() {
       }}
       spellCheck={spellCheck}
       value={pageText}
-      className="w-full  resize-none outline-0 border-0 max-w-2xl mono h-full py-20 print:py-10 print:!font-[Arial] text-xl/relaxed break-words"
+      className="w-full px-4 resize-none outline-0 caret-[var(--main-color)] border-0 max-w-2xl mono h-full py-16 md:py-20 print:py-10 print:!font-[Arial] text-lg/normal md:text-xl/relaxed break-words"
       contentEditable
       suppressContentEditableWarning={true}
     ></textarea>
