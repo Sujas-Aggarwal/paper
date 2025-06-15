@@ -3,6 +3,7 @@ import { useNotes } from "@/context/NotesContext";
 import React, { useState } from "react";
 import githubLogo from "@/assets/github.svg";
 import { useSettings } from "@/context/SettingsContext";
+import Link from "next/link";
 
 function RightMenu() {
   const { pageText } = useNotes();
@@ -12,7 +13,7 @@ function RightMenu() {
     : 0;
   const charCount = pageText ? pageText.length : 0;
   return (
-    <div className="fixed top-4 select-none right-4 flex gap-2 text-[var(--text-color-secondary)]  text-sm justify-center items-center">
+    <div className="print:hidden  select-none flex gap-2 text-[var(--text-color-secondary)]  text-sm justify-center items-center">
       <WordCount wordCount={wordCount} charCount={charCount} />
       <CopyButton pageText={pageText} />
       <a
@@ -144,9 +145,9 @@ function HoverMenu() {
   ];
   return (
     <div className="absolute text-[14px] top-10 bg-[var(--bg-color)] right-[-5px]  overflow-hidden transition-all duration-300 text-[var(--text-color)] w-[260px]   rounded-lg border border-[var(--border)] z-50">
-      <p className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)] ">
+      <Link href={"/info"} className="flex gap-1  items-center px-4 w-full py-3 border-b border-[var(--border)] cursor-pointer  rounded-lg rounded-b-none hover:bg-[var(--bg-color-secondary)] ">
         What is Paper?
-      </p>
+      </Link>
       <ul className="list-none m-0 px-2 py-2 flex flex-col gap-[2px]">
         {options.map((option, index) => (
           <li

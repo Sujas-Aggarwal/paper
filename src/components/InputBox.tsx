@@ -14,11 +14,8 @@ function InputBox() {
         setPageText(target.value);
       }}
       spellCheck={spellCheck}
-      data-gramm={spellCheck}
-      data-gramm_editor={spellCheck}
-      data-enable-grammarly={spellCheck}
       value={pageText}
-      className="w-full  resize-none outline-0 border-0 max-w-3xl mono h-full py-20 text-xl/relaxed break-words"
+      className="w-full  resize-none outline-0 border-0 max-w-2xl mono h-full py-20 print:py-10 print:!font-[Arial] text-xl/relaxed break-words"
       contentEditable
       suppressContentEditableWarning={true}
     ></textarea>

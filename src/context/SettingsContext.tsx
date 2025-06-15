@@ -91,6 +91,7 @@ export const SettingsProvider = ({
         e.preventDefault();
         toggleSpellCheck();
       }
+
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);

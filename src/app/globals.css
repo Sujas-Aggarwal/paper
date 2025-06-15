@@ -12,7 +12,6 @@
 }
 /* dark root */
 :root.dark{
-  --main-color: #6bde3b;
   --bg-color:#1c292f;
   --bg-color-secondary: #24343b;
   --text-color: #fff;

@@ -18,6 +18,7 @@ interface NotesContextType {
   createNewPage: (title?: string) => string;
   deletePage: (id: string) => void;
   updateTitle: (id: string, newTitle: string) => void;
+  downloadPage: (id: string) => void;
 
   password: string;
   setPassword: (password: string) => void;
@@ -59,6 +60,31 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const downloadPage = (id: string) => {
+    // getting file name
+    const file = notes.find((item) => item.id === id);
+    if (!file) return;
+    const filename = file.title;
+    // get page content
+    const encrypted = localStorage.getItem(`${PREFIX}${id}`);
+    let content = "";
+    if (!encrypted) return;
+    const decrypted = decrypt(encrypted || "");
+    if (decrypted !== null) {
+      content = decrypted;
+    }
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const checkPassword = (input: string): boolean => {
     if (!currentPageId || !input) return false;
     const encrypted = localStorage.getItem(`${PREFIX}${currentPageId}`);
@@ -97,7 +123,10 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
     const storedCurrentId = localStorage.getItem(CURRENT_ID_KEY);
     setNotes(storedNotes);
-    if (storedCurrentId && storedNotes.some((n: NoteMeta) => n.id === storedCurrentId)) {
+    if (
+      storedCurrentId &&
+      storedNotes.some((n: NoteMeta) => n.id === storedCurrentId)
+    ) {
       setCurrentPageId(storedCurrentId);
     } else if (storedNotes.length > 0) {
       setCurrentPageId(storedNotes[0].id);
@@ -155,6 +184,25 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
   };
 
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (e.ctrlKey && e.key === "k") {
+        e.preventDefault();
+        createNewPage();
+      } else if (e.ctrlKey) {
+        if (e.shiftKey) return;
+        const key = parseInt(e.key);
+        if (isNaN(key)) return;
+        e.preventDefault();
+        if (key <= notes.length && key>0) {
+          setCurrentPageId(notes[key-1].id);
+        }
+      }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [createNewPage]);
+
   return (
     <NotesContext.Provider
       value={{
@@ -170,6 +218,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
         setPassword,
         initializeNotes,
         checkPassword,
+        downloadPage,
       }}
     >
       {children}

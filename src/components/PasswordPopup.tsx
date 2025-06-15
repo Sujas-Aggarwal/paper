@@ -33,7 +33,7 @@ function PasswordPopup() {
   return (
     <div
       style={{ backdropFilter: "blur(3px)" }}
-      className="fixed flex justify-center items-center bg-black/10 top-0 left-0 w-screen h-screen z-1000 transition-all duration-300"
+      className="fixed flex justify-center items-center dark:bg-black/10 top-0 left-0 w-screen h-screen z-1000 transition-all duration-300"
     >
       <div className="flex flex-col justify-center items-center h-full">
         <div className="bg-[var(--bg-color)] border border-[var(--border)] p-6 rounded-xl  max-w-md w-full ">
