@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 function page() {
   const router = useRouter();
   return (
-    <div className="flex justify-center items-center p-16 gap-20">
+    <div className="flex flex-col justify-center items-center py-10 px-6 md:p-16 gap-8 md:gap-20">
       <svg
         viewBox="0 0 64 64"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="w-[80px] fixed left-20 top-20 button p-2"
+        className="w-[80px] md:fixed left-20 top-20 button p-2"
         onClick={() => {
           router.push("/");
         }}
@@ -20,8 +20,8 @@ function page() {
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
         <g
           id="SVGRepo_tracerCarrier"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         ></g>
         <g id="SVGRepo_iconCarrier">
           {" "}
