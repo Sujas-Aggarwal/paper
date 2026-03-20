@@ -5,10 +5,16 @@ import githubLogo from "@/assets/github.svg";
 import { useSettings } from "@/context/SettingsContext";
 import Link from "next/link";
 
-function RightMenu() {
+function RightMenu({ reportOpenState }: { reportOpenState?: (isOpen: boolean) => void }) {
   const { pageText } = useNotes();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (reportOpenState) {
+      reportOpenState(menuOpen);
+    }
+  }, [menuOpen, reportOpenState]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {

@@ -9,6 +9,7 @@ function InputBox() {
 
   return (
     <textarea
+      id="main-input-box"
       onChange={(e) => {
         const target = e.target as HTMLTextAreaElement;
         setPageText(target.value);
