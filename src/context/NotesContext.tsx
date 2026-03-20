@@ -66,7 +66,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     if (!file) return;
     const filename = file.title;
     // get page content
-    const encrypted = localStorage.getItem(`${PREFIX}${id}`);
+    const encrypted = window.localStorage?.getItem(`${PREFIX}${id}`);
     let content = "";
     if (!encrypted) return;
     const decrypted = decrypt(encrypted || "");
@@ -87,7 +87,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const checkPassword = (input: string): boolean => {
     if (!currentPageId || !input) return false;
-    const encrypted = localStorage.getItem(`${PREFIX}${currentPageId}`);
+    const encrypted = window.localStorage?.getItem(`${PREFIX}${currentPageId}`);
     if (!encrypted) return false;
 
     const fullKey = PREFIX_KEY + input;
@@ -106,12 +106,12 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
 
   const initializeNotes = (pass: string) => {
     if (!pass) return;
-    const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
+    const storedNotes = JSON.parse(window.localStorage?.getItem(INDEX_KEY) || "[]");
     if (storedNotes.length === 0) {
       const initialId = nanoid();
       const initialNotes: NoteMeta[] = [{ id: initialId, title: "Untitled" }];
-      localStorage.setItem(INDEX_KEY, JSON.stringify(initialNotes));
-      localStorage.setItem(`${PREFIX}${initialId}`, encrypt(""));
+      window.localStorage?.setItem(INDEX_KEY, JSON.stringify(initialNotes));
+      window.localStorage?.setItem(`${PREFIX}${initialId}`, encrypt(""));
       setNotes(initialNotes);
       setCurrentPageId(initialId);
     } else {
@@ -120,8 +120,8 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    const storedNotes = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
-    const storedCurrentId = localStorage.getItem(CURRENT_ID_KEY);
+    const storedNotes = JSON.parse(window.localStorage?.getItem(INDEX_KEY) || "[]");
+    const storedCurrentId = window.localStorage?.getItem(CURRENT_ID_KEY);
     setNotes(storedNotes);
     if (
       storedCurrentId &&
@@ -135,13 +135,13 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (currentPageId) {
-      localStorage.setItem(CURRENT_ID_KEY, currentPageId);
+      window.localStorage?.setItem(CURRENT_ID_KEY, currentPageId);
     }
   }, [currentPageId]);
 
   useEffect(() => {
     if (!currentPageId || !password) return;
-    const encrypted = localStorage.getItem(`${PREFIX}${currentPageId}`);
+    const encrypted = window.localStorage?.getItem(`${PREFIX}${currentPageId}`);
     const decrypted = decrypt(encrypted || "");
     if (decrypted !== null) {
       setPageText(decrypted);
@@ -150,7 +150,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (!currentPageId || !password) return;
-    localStorage.setItem(`${PREFIX}${currentPageId}`, encrypt(pageText));
+    window.localStorage?.setItem(`${PREFIX}${currentPageId}`, encrypt(pageText));
   }, [pageText, currentPageId]);
 
   const createNewPage = (title = "Untitled") => {
@@ -158,18 +158,18 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     const id = nanoid();
     const updatedNotes = [...notes, { id, title }];
     setNotes(updatedNotes);
-    localStorage.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
-    localStorage.setItem(`${PREFIX}${id}`, encrypt(""));
+    window.localStorage?.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
+    window.localStorage?.setItem(`${PREFIX}${id}`, encrypt(""));
     setCurrentPageId(id);
     return id;
   };
 
   const deletePage = (id: string) => {
     if (!password || !id) return;
-    localStorage.removeItem(`${PREFIX}${id}`);
+    window.localStorage?.removeItem(`${PREFIX}${id}`);
     const updatedNotes = notes.filter((n) => n.id !== id);
     setNotes(updatedNotes);
-    localStorage.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
+    window.localStorage?.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
     if (id === currentPageId) {
       const nextId = updatedNotes[0]?.id || null;
       setCurrentPageId(nextId);
@@ -181,7 +181,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
       note.id === id ? { ...note, title: newTitle } : note
     );
     setNotes(updatedNotes);
-    localStorage.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
+    window.localStorage?.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
   };
 
   useEffect(() => {

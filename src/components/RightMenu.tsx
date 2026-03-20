@@ -56,7 +56,9 @@ function RightMenu() {
         target="_blank"
       >
         <img
-          {...githubLogo}
+          src={githubLogo.src}
+          width={githubLogo.width}
+          height={githubLogo.height}
           alt="Github"
           className="!w-[22px] !h-[22px] invert-25 dark:invert-75 transition-all duration-300 cursor-pointer"
         />

@@ -3,6 +3,8 @@ import "./globals.css";
 import { NotesProvider } from "@/context/NotesContext";
 import { PasswordProvider } from "@/context/PasswordContext";
 import { SettingsProvider } from "@/context/SettingsContext";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+
 export const metadata: Metadata = {
   title: "Paper - Note Keeping App",
   description:
@@ -25,6 +27,7 @@ export default function RootLayout({
           <NotesProvider>
             <body className="text-[var(--text-color)] bg-[var(--bg-color)] ">
               {children}
+              <ServiceWorkerRegister />
             </body>
           </NotesProvider>
         </PasswordProvider>

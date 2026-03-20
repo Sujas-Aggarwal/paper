@@ -43,7 +43,7 @@ export const SettingsProvider = ({
 
   // Initial theme from localStorage or system
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") as Theme | null;
+    const storedTheme = window.localStorage?.getItem("theme") as Theme | null;
     if (storedTheme) {
       setTheme(storedTheme);
     } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -55,7 +55,7 @@ export const SettingsProvider = ({
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.classList.toggle("light", theme === "light");
-    localStorage.setItem("theme", theme);
+    window.localStorage?.setItem("theme", theme);
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

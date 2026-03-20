@@ -28,7 +28,7 @@ export const PasswordProvider = ({
 }) => {
   const [state, setTheState] = useState<PasswordState>(PasswordStateEnum.UNSET);
   useEffect(() => {
-    const storedState = localStorage.getItem(INDEX_KEY);
+    const storedState = window.localStorage?.getItem(INDEX_KEY);
     if (!storedState) {
       setTheState(PasswordStateEnum.UNINITIALIZED);
     }
