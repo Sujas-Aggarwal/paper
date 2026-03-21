@@ -168,6 +168,7 @@ function HoverMenu() {
     toggleSpellCheck,
     toggleTheme,
   } = useSettings();
+  const { logout } = useNotes();
   const options = [
     {
       label: `${theme[0].toUpperCase() + theme.slice(1)} Theme`,
@@ -183,6 +184,11 @@ function HoverMenu() {
       label: `${spellCheck ? "Disable" : "Enable"} Spellcheck`,
       shortcut: "Ctrl + S",
       action: toggleSpellCheck,
+    },
+    {
+      label: `Logout`,
+      shortcut: "Ctrl + L",
+      action: logout,
     },
   ];
   return (

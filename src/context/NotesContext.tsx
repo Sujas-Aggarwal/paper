@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { nanoid } from "nanoid";
 import CryptoJS from "crypto-js";
+import { usePassword } from "./PasswordContext";
 
 interface NoteMeta {
   id: string;
@@ -25,11 +26,14 @@ interface NotesContextType {
   checkPassword: (input: string) => boolean;
 
   initializeNotes: (pass: string) => void;
+  logout: () => void;
 }
 
 const NotesContext = createContext<NotesContextType>({} as NotesContextType);
 
 export const INDEX_KEY = "suju_note_pages";
+const SESSION_KEY = "suju_session";
+const SESSION_EXPIRY_DAYS = 7;
 const PREFIX_KEY = process.env.NEXT_PUBLIC_KEY || "default_key";
 const CURRENT_ID_KEY = "current_suju_note_id";
 const PREFIX = "suju_note_";
@@ -40,6 +44,24 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentPageId, setCurrentPageId] = useState<string | null>(null);
   const [pageText, setPageText] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const { setState, logout: passwordLogout } = usePassword();
+
+  useEffect(() => {
+    const session = window.localStorage?.getItem(SESSION_KEY);
+    if (session) {
+      try {
+        const { password, expiry } = JSON.parse(session);
+        if (expiry > Date.now()) {
+          setPassword(password);
+          setState();
+        } else {
+          window.localStorage?.removeItem(SESSION_KEY);
+        }
+      } catch (err) {
+        console.error("Failed to parse session", err);
+      }
+    }
+  }, []);
 
   const encrypt = (text: string): string => {
     const fullKey = PREFIX_KEY + password;
@@ -98,6 +120,14 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
       // success, set state
       setPassword(input);
       setPageText(decrypted.slice(KNOWN_HEADER.length));
+
+      // Save session for 7 days
+      const expiry = Date.now() + SESSION_EXPIRY_DAYS * 24 * 60 * 60 * 1000;
+      window.localStorage?.setItem(
+        SESSION_KEY,
+        JSON.stringify({ password: input, expiry })
+      );
+
       return true;
     } catch {
       return false;
@@ -117,6 +147,13 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     } else {
       setNotes(storedNotes);
     }
+
+    // Save initial session
+    const expiry = Date.now() + SESSION_EXPIRY_DAYS * 24 * 60 * 60 * 1000;
+    window.localStorage?.setItem(
+      SESSION_KEY,
+      JSON.stringify({ password: pass, expiry })
+    );
   };
 
   useEffect(() => {
@@ -184,24 +221,35 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
     window.localStorage?.setItem(INDEX_KEY, JSON.stringify(updatedNotes));
   };
 
+  const logout = () => {
+    setPassword("");
+    setPageText("");
+    setCurrentPageId(null);
+    window.localStorage?.removeItem(SESSION_KEY);
+    passwordLogout();
+  };
+
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if (e.ctrlKey && e.key === "k") {
         e.preventDefault();
         createNewPage();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        logout();
       } else if (e.ctrlKey) {
         if (e.shiftKey) return;
         const key = parseInt(e.key);
         if (isNaN(key)) return;
         e.preventDefault();
-        if (key <= notes.length && key>0) {
-          setCurrentPageId(notes[key-1].id);
+        if (key <= notes.length && key > 0) {
+          setCurrentPageId(notes[key - 1].id);
         }
       }
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [createNewPage]);
+  }, [createNewPage, notes, logout]);
 
   return (
     <NotesContext.Provider
@@ -219,6 +267,7 @@ export const NotesProvider = ({ children }: { children: React.ReactNode }) => {
         initializeNotes,
         checkPassword,
         downloadPage,
+        logout,
       }}
     >
       {children}

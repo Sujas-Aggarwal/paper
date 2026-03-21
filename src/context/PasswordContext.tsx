@@ -14,11 +14,13 @@ type PasswordState = PasswordStateEnum;
 interface PasswordContextType {
   state: PasswordState;
   setState: () => void;
+  logout: () => void;
 }
 
 const PasswordContext = createContext<PasswordContextType>({
   state: PasswordStateEnum.UNSET,
   setState: () => {},
+  logout: () => {},
 });
 
 export const PasswordProvider = ({
@@ -35,13 +37,15 @@ export const PasswordProvider = ({
   }, []);
 
   function setState() {
-    setTheState((prev) => {
-      return PasswordStateEnum.SET;
-    });
+    setTheState(PasswordStateEnum.SET);
+  }
+
+  function logout() {
+    setTheState(PasswordStateEnum.UNSET);
   }
 
   return (
-    <PasswordContext.Provider value={{ state, setState }}>
+    <PasswordContext.Provider value={{ state, setState, logout }}>
       {children}
     </PasswordContext.Provider>
   );
